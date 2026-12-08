@@ -1,0 +1,191 @@
+import type { SurfacePreset, ScientificOverlays, SunState, PanelState, TerrainConfig } from '../types/simulation'
+
+export const HOMEPAGE_SURFACE_PRESETS: SurfacePreset[] = [
+  {
+    id: 'hillside',
+    name: 'Terrain A (Hillside)',
+    formula: '2.6 * exp(-((x - 0.6)^2 + (y + 0.5)^2) / 11) + 0.4 * sin(0.6 * x) * cos(0.5 * y)',
+    description: 'Smooth asymmetric slope demonstrating non-uniform gradients and directional derivatives.',
+    calculusConcept: 'Gradient & Directional Slope',
+    defaultDomain: { xMin: -5, xMax: 5, yMin: -5, yMax: 5 },
+    defaultElevationScale: 1,
+  },
+  {
+    id: 'mountain-terrain',
+    name: 'Terrain B (Mountain)',
+    formula: '2 * exp(-((x - 2)^2 + y^2) / 4) + 3 * exp(-((x + 2)^2 + y^2) / 5)',
+    description: 'Twin-peak alpine ridge with distinct local maxima and saddle valley.',
+    calculusConcept: 'Multiple Local Extrema',
+    defaultDomain: { xMin: -5, xMax: 5, yMin: -5, yMax: 5 },
+    defaultElevationScale: 1,
+  },
+  {
+    id: 'solar-farm',
+    name: 'Terrain C (Wave)',
+    formula: '0.55 * sin(0.6 * x) * cos(0.6 * y)',
+    description: 'Gently undulating terrain suited for distributed array optimization.',
+    calculusConcept: 'Periodic Surface Normals',
+    defaultDomain: { xMin: -5, xMax: 5, yMin: -5, yMax: 5 },
+    defaultElevationScale: 1,
+  },
+  {
+    id: 'rooftop',
+    name: 'Terrain D (Rooftop)',
+    formula: '-0.4 * abs(x)',
+    description: 'Symmetric pitched roof surface with piecewise constant partial derivatives and ridge crease.',
+    calculusConcept: 'Piecewise Derivatives & Ridge',
+    defaultDomain: { xMin: -5, xMax: 5, yMin: -5, yMax: 5 },
+    defaultElevationScale: 1,
+  },
+  {
+    id: 'flat-surface',
+    name: 'Terrain E (Flat)',
+    formula: '0',
+    description: 'Horizontal baseline plane where panel tilt alone governs solar alignment.',
+    calculusConcept: 'Zero Terrain Gradient',
+    defaultDomain: { xMin: -5, xMax: 5, yMin: -5, yMax: 5 },
+    defaultElevationScale: 1,
+  },
+]
+
+export const ADVANCED_SURFACE_PRESETS: SurfacePreset[] = [
+  {
+    id: 'gaussian-hill',
+    name: 'Gaussian Hill',
+    formula: '3 * exp(-(x^2 + y^2) / 10)',
+    description: 'Radially symmetric bell curve with a global maximum at the origin and decaying radial gradient.',
+    calculusConcept: 'Radial Symmetry & Global Maximum',
+    defaultDomain: { xMin: -5, xMax: 5, yMin: -5, yMax: 5 },
+    defaultElevationScale: 1,
+  },
+  {
+    id: 'wave-terrain',
+    name: 'Wave Terrain',
+    formula: 'sin(x) * cos(y)',
+    description: 'Periodic saddle and peak lattice illustrating alternating concave and convex curvature.',
+    calculusConcept: 'Mixed Partial Derivatives',
+    defaultDomain: { xMin: -5, xMax: 5, yMin: -5, yMax: 5 },
+    defaultElevationScale: 1,
+  },
+  {
+    id: 'paraboloid',
+    name: 'Paraboloid',
+    formula: '0.1 * (x^2 + y^2)',
+    description: 'Bowl-shaped elliptic paraboloid whose gradient points radially outward from the minimum.',
+    calculusConcept: 'Convex Bowl & Global Minimum',
+    defaultDomain: { xMin: -5, xMax: 5, yMin: -5, yMax: 5 },
+    defaultElevationScale: 1,
+  },
+  {
+    id: 'saddle-surface',
+    name: 'Saddle Surface',
+    formula: '0.1 * (x^2 - y^2)',
+    description: 'Hyperbolic paraboloid demonstrating a classic critical saddle point at (0, 0).',
+    calculusConcept: 'Saddle Point & Indefinite Hessian',
+    defaultDomain: { xMin: -5, xMax: 5, yMin: -5, yMax: 5 },
+    defaultElevationScale: 1,
+  },
+  {
+    id: 'multiple-hills',
+    name: 'Multiple Hills',
+    formula: '2 * exp(-((x - 2)^2 + y^2) / 4) + 3 * exp(-((x + 2)^2 + y^2) / 5)',
+    description: 'Bimodal terrain combining two Gaussian peaks of unequal height and spread.',
+    calculusConcept: 'Local vs Global Extrema',
+    defaultDomain: { xMin: -5, xMax: 5, yMin: -5, yMax: 5 },
+    defaultElevationScale: 1,
+  },
+  {
+    id: 'sloped-roof',
+    name: 'Sloped Roof',
+    formula: '-0.4 * abs(x)',
+    description: 'Gable roof profile with non-differentiable ridge along x = 0.',
+    calculusConcept: 'Non-Differentiable Ridge',
+    defaultDomain: { xMin: -5, xMax: 5, yMin: -5, yMax: 5 },
+    defaultElevationScale: 1,
+  },
+  {
+    id: 'flat-surface',
+    name: 'Flat Surface',
+    formula: '0',
+    description: 'Level reference plane where ∇f = (0, 0) everywhere.',
+    calculusConcept: 'Constant Function & Zero Gradient',
+    defaultDomain: { xMin: -5, xMax: 5, yMin: -5, yMax: 5 },
+    defaultElevationScale: 1,
+  },
+]
+
+export const EXAMPLE_FORMULAS: { label: string; formula: string }[] = [
+  { label: 'Gaussian Bell', formula: '3 * exp(-(x^2 + y^2) / 10)' },
+  { label: 'Harmonic Waves', formula: 'sin(x) * cos(y)' },
+  { label: 'Elliptic Paraboloid', formula: '0.1 * (x^2 + y^2)' },
+  { label: 'Hyperbolic Saddle', formula: '0.1 * (x^2 - y^2)' },
+  { label: 'Radial Ripple', formula: 'sin(sqrt(x^2 + y^2))' },
+  { label: 'Twin Peaks', formula: '2 * exp(-((x - 2)^2 + y^2) / 4) + 3 * exp(-((x + 2)^2 + y^2) / 5)' },
+]
+
+export const DEFAULT_SUN_STATE: SunState = {
+  azimuthDeg: 135,
+  elevationDeg: 42,
+  autoPlay: false,
+  speed: 14,
+  showTrajectory: true,
+  showVector: true,
+}
+
+export const DEFAULT_PANEL_STATE: PanelState = {
+  x: -1.2,
+  y: -0.8,
+  tiltDeg: 30,
+  azimuthDeg: 180,
+  visible: true,
+  showNormalVector: true,
+  showSunVector: true,
+  showIncidenceAngle: true,
+}
+
+export const DEFAULT_HOMEPAGE_TERRAIN: TerrainConfig = {
+  presetId: 'hillside',
+  name: 'Terrain A (Hillside)',
+  formula: HOMEPAGE_SURFACE_PRESETS[0].formula,
+  xMin: -5,
+  xMax: 5,
+  yMin: -5,
+  yMax: 5,
+  resolution: 54,
+  elevationScale: 1,
+  gridDensity: 10,
+  contourInterval: 0.45,
+  surfaceOpacity: 0.34,
+  showWireframe: true,
+  visualizationMode: 'wireframe',
+}
+
+export const DEFAULT_WORKSPACE_TERRAIN: TerrainConfig = {
+  presetId: 'gaussian-hill',
+  name: 'Gaussian Hill',
+  formula: ADVANCED_SURFACE_PRESETS[0].formula,
+  xMin: -5,
+  xMax: 5,
+  yMin: -5,
+  yMax: 5,
+  resolution: 60,
+  elevationScale: 1,
+  gridDensity: 10,
+  contourInterval: 0.45,
+  surfaceOpacity: 0.36,
+  showWireframe: true,
+  visualizationMode: 'wireframe',
+}
+
+export const DEFAULT_OVERLAYS: ScientificOverlays = {
+  gradientArrows: true,
+  normalVectors: true,
+  sunDirectionVector: true,
+  directionalDerivativeVector: false,
+  tangentPlane: false,
+  contourLines: true,
+  optimalMarker: false,
+  coordinateGrid: true,
+  efficiencyHeatmap: false,
+  elevationMarkers: true,
+}
